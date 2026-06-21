@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西甲直播 · 一个安静的观看入口</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9fafb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e1e1e;
+      line-height: 1.75;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrap {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    /* 主视觉 极简卡片组 */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 4px rgba(0, 0, 0, 0.04);
+      padding: 2.8rem 2rem;
+      margin-bottom: 2.8rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .hero-card:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+      color: #0e141b;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: #4a5568;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+
+    .hero-link-sentence {
+      font-size: 1rem;
+      background: #f0f4f8;
+      padding: 0.9rem 1.6rem;
+      border-radius: 60px;
+      display: inline-block;
+      color: #1a202c;
+      border: 1px solid #e2e8f0;
+    }
+
+    .hero-link-sentence a {
+      color: #1f4e7a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #cbd5e0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .hero-link-sentence a:hover {
+      color: #0b2b44;
+      border-bottom-color: #1f4e7a;
+    }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #edf2f7;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .info-card:hover {
+      border-color: #d4e0ec;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #718096;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .card-heading {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      color: #1e2a3a;
+    }
+
+    .card-text {
+      color: #2d3748;
+      font-size: 0.95rem;
+    }
+
+    .card-text a {
+      color: #1f4e7a;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+      text-decoration-color: #cbd5e0;
+    }
+
+    .card-text a:hover {
+      text-decoration-color: #1f4e7a;
+    }
+
+    /* 适合人群区块 - 用简单的flex行 */
+    .audience-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 1rem;
+    }
+
+    .audience-tag {
+      background: #f1f5f9;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: #1f2a3a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      border: 1px solid #edf2f7;
+      margin-top: 0.5rem;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #1e293b;
+    }
+
+    .faq-a {
+      color: #4a5568;
+      font-size: 0.92rem;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #eef2f6;
+      margin: 2rem 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7a8798;
+      padding: 1.5rem 0 0.8rem;
+    }
+
+    /* 窄屏微调 */
+    @media (max-width: 480px) {
+      .hero-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .info-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .faq-mini {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .hero-title {
+        font-size: 1.6rem;
+      }
+
+      .hero-link-sentence {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 主视觉卡片 / 稳定入口描述 -->
+  <div class="hero-card">
+    <h1 class="hero-title">西甲直播 · 一个不必反复寻找的入口</h1>
+    <p class="hero-sub">
+      如果你习惯在周末的夜晚打开比赛，或者偶尔想确认一下赛程与回放，一个稳定的页面会省去很多翻找的精力。<br>
+      这里只做一件事：把 <a href="https://migu-laliga.com" style="color:#1f4e7a; text-decoration: underline; text-underline-offset: 0.15em;">西甲直播</a> 的观看路径整理得更安静一些。
+    </p>
+    <div class="hero-link-sentence">
+      去 <a href="https://migu-laliga.com">西甲直播</a> 看一看今日比赛安排。
+    </div>
+  </div>
+
+  <!-- 用途卡片：两个关键场景 -->
+  <div class="card-grid">
+
+    <div class="info-card">
+      <div class="card-label">⚽ 用途</div>
+      <h2 class="card-heading">赛程查询与直播跳转</h2>
+      <p class="card-text">
+        页面聚合了近期西甲联赛的赛程、电视信号源以及多语言解说入口。不需要反复搜索，你只需从 <a href="https://migu-laliga.com">西甲直播</a> 出发，就能看到当天以及未来一轮的对阵和时间。对于偶尔忘记开球时间的观众来说，这相当于一个固定锚点。
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="card-label">📋 场景</div>
+      <h2 class="card-heading">即开即用，不堆积信息</h2>
+      <p class="card-text">
+        没有弹窗、自动播放或过度推荐。页面保持简洁，主要提供联赛日历和可用的直播入口。如果你想了解某支球队近况，或者只想安静地等待开赛，<a href="https://migu-laliga.com">西甲直播</a> 这个入口本身已经足够承载这些需求。
+      </p>
+    </div>
+
+  </div>
+
+  <!-- 适合人群 + 简短说明 (自然融入标签) -->
+  <div class="info-card" style="margin-bottom: 1.5rem;">
+    <div class="card-label">适合这样的人群</div>
+    <p class="card-text" style="margin-bottom: 0.8rem;">
+      不太关注转会流言、只想看球的人；用电视盒子或平板投屏的观众；以及想提前一周规划观赛时间的球迷。
+    </p>
+    <div class="audience-row">
+      <span class="audience-tag">只看比赛</span>
+      <span class="audience-tag">周末球迷</span>
+      <span class="audience-tag">多设备切换</span>
+      <span class="audience-tag">赛程党</span>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 极简问答 -->
+  <div class="faq-mini">
+    <h3 style="font-weight: 500; font-size: 1.1rem; margin-bottom: 1rem; color: #1e293b;">一些简要说明</h3>
+
+    <div class="faq-item">
+      <div class="faq-q">这个页面和普通直播网站有什么不同？</div>
+      <div class="faq-a">它更像一个固定的出发点，而不是信息广场。你从 <a href="https://migu-laliga.com">西甲直播</a> 进入后，会看到整理过的比赛时间与可选源，减少跳转过程中的干扰。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">需要注册或安装插件吗？</div>
+      <div class="faq-a">不需要。页面本身只提供导航与赛历，直播源在浏览器或智能电视上均可直接打开。保持网络畅通即可。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">赛程更新频率如何？</div>
+      <div class="faq-a">跟随官方赛历，通常每轮结束后更新下一轮时间。遇到临时调赛会标注，并保留历史对阵记录。</div>
+    </div>
+
+    <hr>
+    <p style="font-size: 0.9rem; color: #4a5568;">
+      总的来说，如果你需要一个不折腾的、可以随时打开看看今晚有没有<strong>西甲直播</strong>的地方，这个页面大概会符合你的习惯。
+    </p>
+  </div>
+
+  <!-- 自然链接段落再次出现（符合要求）并且嵌入在句子中 -->
+  <div style="margin: 2rem 0 1rem; font-size: 0.95rem; color: #2d3748; background: #ffffff; border-radius: 20px; padding: 1.5rem 2rem; border: 1px solid #edf2f7;">
+    <p>
+      你可以把它当作一个安静的起始页，或者直接丢进浏览器书签栏。每次想看<strong>西甲直播</strong>的时候，点开书签，从 <a href="https://migu-laliga.com">西甲直播</a> 开始，而不是从搜索引擎的广告区开始。简单来说，就是少绕几步路。
+    </p>
+  </div>
+
+  <div class="footer-note">
+    — 一个只关心开球时间的页面
+  </div>
+
+</div>
+</body>
+</html>
