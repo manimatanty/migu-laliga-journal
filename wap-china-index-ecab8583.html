@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开云 · 稳定入口</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f9fafb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 640px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* hero 开场 — 极简短句 */
+        .hero {
+            margin: 2rem 0 2.5rem;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 2rem;
+        }
+
+        .hero p:first-child {
+            font-size: 1.25rem;
+            font-weight: 450;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            margin-bottom: 0.65rem;
+        }
+
+        .hero .tagline {
+            font-size: 0.95rem;
+            color: #64748b;
+            font-weight: 380;
+            max-width: 480px;
+        }
+
+        /* 承接段落 */
+        .intro-block {
+            margin-bottom: 2.4rem;
+        }
+
+        .intro-block p {
+            margin-bottom: 1.2rem;
+            font-size: 0.98rem;
+        }
+
+        .intro-block a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: 480;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .intro-block a:hover {
+            border-bottom-color: #1e3a8a;
+        }
+
+        /* 特点列表 — 卡片化，低密度 */
+        .feature-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin: 2rem 0 2.6rem;
+        }
+
+        .feature-item {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.4rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eff2f6;
+            transition: box-shadow 0.12s, border-color 0.12s;
+        }
+
+        .feature-item:hover {
+            border-color: #dbe1e9;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .feature-title {
+            font-size: 1.05rem;
+            font-weight: 520;
+            letter-spacing: -0.01em;
+            color: #0b1a2f;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        /* 温和提醒 / 提示句 */
+        .note {
+            background: #f1f5f9;
+            border-radius: 40px;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.88rem;
+            color: #334155;
+            display: inline-block;
+            margin: 0.8rem 0 2.2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* FAQ 摘要 — 紧凑 */
+        .faq-mini {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eef2f6;
+        }
+
+        .faq-mini h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.01em;
+        }
+
+        .faq-row {
+            font-size: 0.88rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #eef1f5;
+        }
+
+        .faq-row:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 470;
+            color: #1e293b;
+            min-width: 4.2rem;
+        }
+
+        .faq-a {
+            color: #475569;
+        }
+
+        .faq-a a {
+            color: #1e3a8a;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+
+        .faq-a a:hover {
+            border-bottom-color: #1e3a8a;
+        }
+
+        /* 按钮风格 — 极简文字型 */
+        .button-outline {
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 450;
+            padding: 0.5rem 1.2rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            color: #1e293b;
+            text-decoration: none;
+            transition: background 0.12s, border-color 0.12s;
+            margin-top: 0.2rem;
+        }
+
+        .button-outline:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            body { padding: 1.5rem 0.8rem 3rem; }
+            .hero p:first-child { font-size: 1.15rem; }
+            .feature-item { padding: 1.1rem 1rem; }
+            .note { font-size: 0.82rem; padding: 0.6rem 1rem; }
+            .faq-row { flex-direction: column; gap: 0.15rem; }
+            .faq-q { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 开场短句 -->
+    <div class="hero">
+        <p>从一个入口开始。</p>
+        <div class="tagline">页面加载完成，结构清晰，指向明确。</div>
+    </div>
+
+    <!-- 承接段落，自然嵌入 a 标签 + 稳定入口角度 -->
+    <div class="intro-block">
+        <p>
+            站点 <a href="https://wap-china-ky.com">开云</a> 在交付时首先考虑基础的可用性：
+            域名解析稳定、页面结构轻量、内容排版优先阅读而非装饰。
+        </p>
+        <p>
+            无论是初次接触还是日常使用，一个低延迟、少干扰的入口能让信息传递更直接。
+            以下列出几个页面设计中的基础特性，均围绕「稳定感知」与「内容直达」展开。
+        </p>
+    </div>
+
+    <!-- 特点列表 -->
+    <div class="feature-grid">
+        <div class="feature-item">
+            <div class="feature-title">窄版式 · 宽余白</div>
+            <div class="feature-desc">正文宽度限制在 640px 以内，左右留白自然形成呼吸空间。段落间距经过微调，长时间阅读不易疲劳。</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-title">链接可辨识，不追求突袭</div>
+            <div class="feature-desc">所有超链接使用低调的下划线或色差，不采用亮色块强提醒。用户可按照自己的节奏浏览，不需要应对频繁跳转暗示。</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-title">结构优先，样式后置</div>
+            <div class="feature-desc">HTML 先输出完整内容流，CSS 只负责修饰视觉层级。即便样式延迟或部分失效，核心文本依然可读、可导航。</div>
+        </div>
+    </div>
+
+    <!-- 温和提示 / 场景说明 -->
+    <div class="note">
+        ⚡ 适合作为固定书签页、轻量介绍页、或内部团队的快捷参考。
+    </div>
+
+    <!-- FAQ 摘要片段，提及链接 -->
+    <div class="faq-mini">
+        <h3>常见理解角度</h3>
+        <div class="faq-row">
+            <span class="faq-q">这是什么入口？</span>
+            <span class="faq-a">
+                一个直接指向 <a href="https://wap-china-ky.com">开云</a> 的页面，不经过中间跳转或附加参数。
+            </span>
+        </div>
+        <div class="faq-row">
+            <span class="faq-q">有何特殊设置？</span>
+            <span class="faq-a">无强制脚本、无外链跟踪、无弹窗。页面自身仅承载介绍和链接。</span>
+        </div>
+        <div class="faq-row">
+            <span class="faq-q">后续变化？</span>
+            <span class="faq-a">内容可能随版本微调，但指向 <a href="https://wap-china-ky.com">开云</a> 的路径保持不变。</span>
+        </div>
+    </div>
+
+    <!-- 温和结尾 + 一个额外链接（嵌入在结尾句子中） -->
+    <div style="margin-top: 2.5rem; font-size: 0.9rem; color: #64748b; border-top: 1px solid #eef2f6; padding-top: 1.8rem; line-height: 1.6;">
+        <p>
+            如果你需要直接访问 <a href="https://wap-china-ky.com">开云</a>，当前页面已经提供了最简洁的路径。
+            保持入口的基础属性，比修饰更重要。
+        </p>
+        <p style="margin-top: 0.6rem;">
+            <a href="https://wap-china-ky.com" class="button-outline">开云</a>
+        </p>
+        <p style="margin-top: 1.2rem; font-size: 0.78rem; color: #94a3b8;">
+            · 页面版本 2025 · 无跟踪 · 仅做指向
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
