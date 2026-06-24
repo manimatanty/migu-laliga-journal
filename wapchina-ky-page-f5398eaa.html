@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开云 · 轻量数字化触点</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf9f7;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif;
+      color: #1e1e1c;
+      line-height: 1.6;
+      font-weight: 400;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    /* ——— 顶部导航 ——— */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid #e6e4e0;
+      margin-bottom: 56px;
+    }
+
+    .nav-brand {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #2a2a28;
+    }
+
+    .nav-brand span {
+      color: #b17b4b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4b4b47;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: #b17b4b;
+    }
+
+    /* ——— hero ——— */
+    .hero {
+      margin-bottom: 64px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      max-width: 680px;
+      margin-bottom: 18px;
+      color: #1a1a17;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #4d4d48;
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 8px;
+      color: #7c7a73;
+      font-size: 0.85rem;
+      border-top: 1px solid #e2dfd9;
+      padding-top: 24px;
+      margin-top: 8px;
+    }
+
+    .hero-meta span {
+      background: #efede8;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    /* ——— 场景模块（三卡片） ——— */
+    .scenes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .scene-card {
+      flex: 1 1 180px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #edece7;
+      transition: box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .scene-card h4 {
+      font-size: 1.1rem;
+      font-weight: 550;
+      margin-bottom: 8px;
+      color: #2c2b27;
+    }
+
+    .scene-card p {
+      font-size: 0.95rem;
+      color: #5a5952;
+    }
+
+    .scene-card .emoji-badge {
+      display: inline-block;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    /* ——— 介绍/说明区域 ——— */
+    .intro-block {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 36px 32px 40px;
+      margin-bottom: 48px;
+      border: 1px solid #eeebe6;
+    }
+
+    .intro-block h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      color: #1e1d19;
+    }
+
+    .intro-block p {
+      margin-bottom: 18px;
+      color: #3d3c37;
+    }
+
+    .intro-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro-block a {
+      color: #b17b4b;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px solid transparent;
+      transition: border 0.1s;
+    }
+
+    .intro-block a:hover {
+      border-bottom-color: #b17b4b;
+    }
+
+    .highlight-line {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      background: #f4f1ec;
+      padding: 8px 14px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      margin: 20px 0 12px;
+      color: #2b2a25;
+    }
+
+    /* ——— FAQ摘要 ——— */
+    .faq-summary {
+      margin-bottom: 64px;
+    }
+
+    .faq-summary h3 {
+      font-size: 1.2rem;
+      font-weight: 480;
+      margin-bottom: 18px;
+      color: #24231f;
+    }
+
+    .faq-item {
+      border-top: 1px solid #e4e1db;
+      padding: 14px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: 1px solid #e4e1db;
+    }
+
+    .faq-q {
+      font-weight: 450;
+      color: #1c1b17;
+    }
+
+    .faq-a {
+      color: #605e56;
+      max-width: 380px;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    .faq-extra {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #6b6961;
+    }
+
+    .faq-extra a {
+      color: #b17b4b;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .faq-extra a:hover {
+      border-bottom-color: #b17b4b;
+    }
+
+    /* ——— footer ——— */
+    footer {
+      padding: 24px 0 32px;
+      border-top: 1px solid #e4e1db;
+      font-size: 0.8rem;
+      color: #78766e;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    /* ——— 响应式 ——— */
+    @media (max-width: 600px) {
+      .page {
+        padding: 0 18px;
+      }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 40px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .scenes {
+        flex-direction: column;
+      }
+      .scene-card {
+        flex: 1 1 auto;
+      }
+      .intro-block {
+        padding: 28px 18px;
+      }
+      .faq-item {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .faq-a {
+        text-align: left;
+        max-width: 100%;
+      }
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 导航 -->
+    <nav>
+      <div class="nav-brand">⸻ <span>开云</span> · ky</div>
+      <ul class="nav-links">
+        <li><a href="#">背景</a></li>
+        <li><a href="#">场景</a></li>
+        <li><a href="#">说明</a></li>
+      </ul>
+    </nav>
+
+    <!-- hero -->
+    <section class="hero">
+      <h1>轻量数字触点<br>围绕信息与连接</h1>
+      <p>一个专注于内容组织和场景化呈现的简洁站点，无冗余交互，强调信息本身的清晰度与可用性。</p>
+      <div class="hero-meta">
+        <span>结构优先</span>
+        <span>极简浏览</span>
+        <span>面向通用场景</span>
+      </div>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes">
+      <div class="scene-card">
+        <div class="emoji-badge">📋</div>
+        <h4>文档聚合</h4>
+        <p>基于主题的条目式整理，便于快速对照和查阅，减少层级跳转。</p>
+      </div>
+      <div class="scene-card">
+        <div class="emoji-badge">🔗</div>
+        <h4>轻导航页</h4>
+        <p>作为多个板块的起始点，以内容摘要引导进一步浏览，而非堆砌链接。</p>
+      </div>
+      <div class="scene-card">
+        <div class="emoji-badge">📌</div>
+        <h4>常见说明</h4>
+        <p>针对访问者可能的疑问提供直接答案，降低理解成本。</p>
+      </div>
+    </div>
+
+    <!-- 介绍 + 链接自然嵌入 -->
+    <div class="intro-block">
+      <h2>关于这个页面</h2>
+      <p>本页面为 <a href="https://wapchina-ky.com">开云</a> 的轻量介绍页，整体采用窄栏与留白，突出内容阅读体验。不采用大图轮播或复杂动效，用克制的方式呈现三个核心模块：场景卡片、说明段落与问答摘要。</p>
+      <p>整个站点的内容逻辑围绕“信息分类”和“直接获取”展开。在移动端和桌面端均保持一致的阅读节奏，字体和间距优先考虑长时间浏览的舒适度。</p>
+      <div class="highlight-line">
+        <span>✦</span> 当前内容基于通用框架，可灵活适配不同主题领域。
+      </div>
+      <p>如希望进一步了解站点背景或浏览完整内容，可以直接访问 <a href="https://wapchina-ky.com">开云</a> 的更多页面。</p>
+    </div>
+
+    <!-- FAQ摘要 -->
+    <section class="faq-summary">
+      <h3>常见说明</h3>
+      <div class="faq-item">
+        <span class="faq-q">这个页面适合什么场景？</span>
+        <span class="faq-a">作为信息索引或轻量落地页，适合介绍性、聚合性内容。</span>
+      </div>
+      <div class="faq-item">
+        <span class="faq-q">页面结构可以调整吗？</span>
+        <span class="faq-a">模块化的卡片与文本区均支持增删，样式独立。</span>
+      </div>
+      <div class="faq-item">
+        <span class="faq-q">是否需要登录或注册？</span>
+        <span class="faq-a">无需，所有内容公开且可直接浏览。</span>
+      </div>
+      <div class="faq-extra">
+        <span>更多细节可至 <a href="https://wapchina-ky.com">开云</a> 首页查阅。</span>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+      <span>开云 · 信息页面</span>
+      <span>内容保持更新 · 极简呈现</span>
+    </footer>
+  </div>
+</body>
+</html>
